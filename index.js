@@ -1,0 +1,25 @@
+require("dotenv").config();
+
+const express = require("express");
+const app = express();
+const path = require("path");
+const mongoose = require("mongoose");
+const methodOverride = require('method-override');
+
+app.set("views", path.join(__dirname, "views")); // for ejs
+app.set("view engine", "ejs"); // for ejs
+app.use(express.static(path.join(__dirname, "public")));// static files serve karne k liye
+app.use(express.urlencoded({extended : true}));
+app.use(methodOverride("_method"));
+
+app.listen(8080, () => {
+    console.log("Server is working");
+})
+
+mongoose.connect(process.env.DB_URL)
+    .then(() => {
+        console.log("MongoDB Connected");
+    })
+    .catch((err) => {
+        console.log("Error in Connection with DB");
+    })  
