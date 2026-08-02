@@ -29,4 +29,11 @@ mongoose.connect(process.env.DB_URL)
 app.get("/listings",async (req,res) => {
     let allListing = await Listing.find();
     res.render("listing/index.ejs",{allListing});
-})
+});
+
+//Show route
+app.get("/listings/:id", async (req,res) => {
+    let {id} = req.params;
+    let details = await Listing.findById(id);
+    res.render("listing/show.ejs", {details});
+});

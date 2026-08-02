@@ -8,8 +8,12 @@
 <body>
     <h2>Welcome to Stay Sphere</h2>
     <ul>
-        <% for(list of allListing){ %>
-            <li><%= list.title %></li>
+        <% for(let list of allListing){ %>
+            <li>
+                <a href="/listings/<%= list._id %>" style="text-decoration: none; color: #8B4000;">
+                    <%= list.title %>
+                </a>
+            </li>
         <% } %>
     </ul>
 </body>

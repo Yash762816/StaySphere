@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StaySphere</title>
+</head>
+<body>
+    <p><b style="font-size: x-large;"><%= details.title %></b> : <%= details.description %></p>
+    <p><b>Price</b> : <%= details.price.toLocaleString("en-IN", {
+                                            style: "currency",
+                                            currency: "INR",
+                                            maximumFractionDigits: 0 
+                                            }); %></p>
+    <p><b>Location</b> : <%= details.location %></p>
+    <p><b>Country</b> : <%= details.country %></p>
+    <img src="<%= details.image %>" alt="Image of Property">
+</body>
+</html>
