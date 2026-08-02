@@ -15,5 +15,9 @@
     <p><b>Location</b> : <%= details.location %></p>
     <p><b>Country</b> : <%= details.country %></p>
     <img src="<%= details.image %>" alt="Image of Property">
+    <br><br>
+    <form method="GET" action="/listings/<%= details._id %>/edit">
+        <button>Edit Details</button>
+    </form>
 </body>
 </html>

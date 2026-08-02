@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StaySphere</title>
+</head>
+<body>
+    <h1>Edit Details of Your Property :</h1>
+    <br>
+    <form method="POST" action="/listings/<%= details._id %>?_method=PATCH">
+        <input name="listing[title]" value="<%= details.title %>">
+        <br><br>
+        <textarea name="listing[description]" ><%= details.description %></textarea>
+        <br><br>
+        <input name="listing[image]" value="<%= details.image %>">
+        <br><br>
+        <input name="listing[price]" value="<%= details.price %>">
+        <br><br>
+        <textarea name="listing[location]"><%= details.location %></textarea>
+        <br><br>
+        <input name="listing[country]" value="<%= details.country %>">
+        <br><br>
+        <button>Update</button>
+    </form>
+</body>
+</html>

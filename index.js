@@ -50,3 +50,17 @@ app.get("/listings/:id", async (req,res) => {
     res.render("listing/show.ejs", {details});
 });
 
+//edit route
+app.get("/listings/:id/edit", async (req,res) => {
+    let {id} = req.params;
+    let details = await Listing.findById(id);
+    res.render("listing/edit.ejs",{details});
+});
+
+//update route
+app.patch("/listings/:id", async (req,res) => {
+    let {id} = req.params;
+    let newdetails = req.body.listing;
+    await Listing.findByIdAndUpdate(id,newdetails);
+    res.redirect("/listings");
+});
