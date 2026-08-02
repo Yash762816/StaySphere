@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StaySphere</title>
+</head>
+<body>
+    <h1>Enter Details of Your Property :</h1>
+    <br>
+    <form method="POST" action="/listings">
+        <input name="listing[title]" placeholder="Enter Title">
+        <br><br>
+        <textarea name="listing[description]" placeholder="Enter Description"></textarea>
+        <br><br>
+        <input name="listing[image]" placeholder="Enter Image URL/LINK">
+        <br><br>
+        <input name="listing[price]" placeholder="Enter Price">
+        <br><br>
+        <textarea name="listing[location]" placeholder="Enter Location"></textarea>
+        <br><br>
+        <input name="listing[country]" placeholder="Enter Country">
+        <br><br>
+        <button>Upload</button>
+    </form>
+</body>
+</html>
