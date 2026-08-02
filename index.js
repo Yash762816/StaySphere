@@ -5,6 +5,7 @@ const app = express();
 const path = require("path");
 const mongoose = require("mongoose");
 const methodOverride = require('method-override');
+const Listing = require("./models/listing.js");
 
 app.set("views", path.join(__dirname, "views")); // for ejs
 app.set("view engine", "ejs"); // for ejs
