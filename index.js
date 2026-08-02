@@ -23,4 +23,10 @@ mongoose.connect(process.env.DB_URL)
     })
     .catch((err) => {
         console.log("Error in Connection with DB");
-    })  
+    });
+
+//Index Route
+app.get("/listings",async (req,res) => {
+    let allListing = await Listing.find();
+    res.render("listing/index.ejs",{allListing});
+})
