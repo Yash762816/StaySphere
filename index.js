@@ -64,3 +64,10 @@ app.patch("/listings/:id", async (req,res) => {
     await Listing.findByIdAndUpdate(id,newdetails);
     res.redirect("/listings");
 });
+
+//destroy route
+app.delete("/listings/:id", async (req,res) => {
+    let {id} = req.params;
+    await Listing.findByIdAndDelete(id);
+    res.redirect("/listings");
+})
