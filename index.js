@@ -6,12 +6,14 @@ const path = require("path");
 const mongoose = require("mongoose");
 const methodOverride = require('method-override');
 const Listing = require("./models/listing.js");
+const ejsmate = require("ejs-mate");
 
 app.set("views", path.join(__dirname, "views")); // for ejs
 app.set("view engine", "ejs"); // for ejs
 app.use(express.static(path.join(__dirname, "public")));// static files serve karne k liye
 app.use(express.urlencoded({extended : true}));
 app.use(methodOverride("_method"));
+app.engine("ejs", ejsmate);
 
 app.listen(8080, () => {
     console.log("Server is working");
@@ -61,7 +63,7 @@ app.get("/listings/:id/edit", async (req,res) => {
 app.patch("/listings/:id", async (req,res) => {
     let {id} = req.params;
     let newdetails = req.body.listing;
-    await Listing.findByIdAndUpdate(id,newdetails);
+    await Listing.findBywIdAndUpdate(id,newdetails);
     res.redirect("/listings");
 });
 

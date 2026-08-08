@@ -1,16 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StaySphere</title>
-</head>
+<% layout("/layouts/boilerplate1.ejs") %>
 <body>
     <h2>Welcome to Stay Sphere</h2>
-
-    <form method="GET" action="/listings/new">
+    <!-- <form method="GET" action="/listings/new">
         <button>List Your Property</button>
-    </form>
+    </form> -->
 
     <ul>
         <% for(let list of allListing){ %>
@@ -22,5 +15,4 @@
         <% } %>
     </ul>
 </body>
-</html>
 
