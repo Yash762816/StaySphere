@@ -1,18 +1,19 @@
 <% layout("/layouts/boilerplate1.ejs") %>
 <body>
     <h2>Welcome to Stay Sphere</h2>
-    <!-- <form method="GET" action="/listings/new">
-        <button>List Your Property</button>
-    </form> -->
-
-    <ul>
+    <div class="row row-cols-1 row-cols-sm-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4">
         <% for(let list of allListing){ %>
-            <li>
-                <a href="/listings/<%= list._id %>" style="text-decoration: none; color: #8B4000;">
-                    <%= list.title %>
-                </a>
-            </li>
+            <a href="/listings/<%= list._id %>" class="listing-link">
+                <div class="card">
+                    <img src="<%= list.image %>" class="card-img-top" alt="Listing Image">
+                    <div class="card-body">
+                        <p class="card-text">
+                            <b><%= list.title %></b> <br>
+                            <span style="opacity: 0.8;"><%= list.price.toLocaleString("en-IN", {style: "currency", currency: "INR", maximumFractionDigits: 0 }); %> / night</span>
+                        </p>
+                    </div>
+                </div>
+            </a>
         <% } %>
-    </ul>
+    </div>
 </body>
-

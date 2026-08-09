@@ -1,5 +1,7 @@
 body {
     background-color: #FFFFFA;
+    font-family: "Montserrat", sans-serif;
+    font-optical-sizing: auto;
 }
 
 /* navbar */
@@ -49,4 +51,33 @@ footer{
 
 .f-info-socials i{
     font-size: 1.4rem;
+}
+
+/* cards */
+.card{
+    border: none !important;
+    margin-bottom: 2rem;
+}
+
+.card img{
+    height: 18rem !important;
+    border-radius: 1rem !important;
+    width: 100% !important;
+    object-fit: cover !important;
+}
+
+.card-body{
+    padding: 0 !important;
+}
+
+.card-text p{
+    font-weight: 400 !important;
+}
+
+.listing-link{
+    text-decoration: none;
+}
+.card img:hover{
+    background-color: white;
+    opacity: 0.7;
 }
