@@ -1,21 +1,50 @@
 <% layout("/layouts/boilerplate1.ejs") %>
 
 <body>
-    <h1>Edit Details of Your Property :</h1>
     <br>
-    <form method="POST" action="/listings/<%= details._id %>?_method=PATCH">
-        <input name="listing[title]" value="<%= details.title %>">
-        <br><br>
-        <textarea name="listing[description]" ><%= details.description %></textarea>
-        <br><br>
-        <input name="listing[image]" value="<%= details.image %>">
-        <br><br>
-        <input name="listing[price]" value="<%= details.price %>">
-        <br><br>
-        <textarea name="listing[location]"><%= details.location %></textarea>
-        <br><br>
-        <input name="listing[country]" value="<%= details.country %>">
-        <br><br>
-        <button>Update</button>
-    </form>
+    <div class="row">
+        <div class="col-8 offset-2">
+            <h1>Edit Details of Your Property :</h1>
+            <br><br>
+            <form method="POST" action="/listings<%= details._id %>?_method=PATCH">
+                <div class="mb-3 inp">
+                    <label for="title" class="form-label">Title</label>
+                    <input name="listing[title]" value="<%= details.title %>" class="form-control" id="title">
+                </div>
+
+                <div class="mb-3 inp">
+                    <label for="description" class="form-label">Description</label>
+                    <textarea name="listing[description]" class="form-control" id="description" rows="3"><%= details.description %></textarea>
+                </div>
+
+                <div class="mb-3 inp">
+                    <label for="image" class="form-label">Image URL</label>
+                    <input name="listing[image]" value= "<%= details.image %>" class="form-control" id="image">
+                </div>
+                
+                <div class="mb-3 inp">
+                    <label for="location" class="form-label">Location</label>
+                    <textarea name="listing[location]" class="form-control" id="location" rows="2"><%= details.location %></textarea>
+                </div>
+
+                <div class="row">
+                    <div class="mb-3 inp col-md-4">
+                        <label for="price" class="form-label">Price</label>
+                        <input name="listing[price]" value="<%= details.price %>" class="form-control" id="price">
+                    </div>
+                    
+                    <div class="mb-3 inp col-md-8">
+                        <label for="country" class="form-label">Country</label>
+                        <input name="listing[country]" value="<%= details.country %>" class="form-control" id="country">
+                    </div>
+
+                </div>
+                <br>
+                <button id="edit-button" class="btn">Update Your Listing</button>
+                <br><br><br><br>
+            </form>
+        </div>
+        
+    </div>
+    
 </body>

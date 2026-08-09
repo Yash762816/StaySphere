@@ -2,8 +2,14 @@ body {
     background-color: #FFFFFA;
     font-family: "Montserrat", sans-serif;
     font-optical-sizing: auto;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
 }
 
+.container{
+    flex: 1;
+}
 /* navbar */
 .navbar{
     background-color: #ebebeb;
@@ -31,7 +37,7 @@ footer{
 }
 
 .f-info {
-    height: 8rem;
+    height: 7rem;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
@@ -80,4 +86,33 @@ footer{
 .card img:hover{
     background-color: white;
     opacity: 0.7;
+}
+
+/* new listing */
+#new-button{
+    background: linear-gradient(135deg, #2E5FA3 0%, #1E8E7E 100%);
+    color: #FFFFFF;
+    border: none;
+}
+
+#new-button:hover {
+  background: linear-gradient(135deg, #244B82 0%, #166B5F 100%);
+}
+
+.inp input{
+    border: solid black 2px;
+}
+.inp textarea{
+    border: solid black 2px;
+}
+
+/* edit page */
+#edit-button{
+    background: linear-gradient(135deg, #2E5FA3 0%, #1E8E7E 100%);
+    color: #FFFFFF;
+    border: none;
+}
+
+#edit-button:hover{
+    background: linear-gradient(135deg, #244B82 0%, #166B5F 100%);
 }
