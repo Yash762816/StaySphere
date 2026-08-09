@@ -1,7 +1,7 @@
 <% layout("/layouts/boilerplate1.ejs") %>
 
 <body>
-    <p><b style="font-size: x-large;"><%= details.title %></b> : <%= details.description %></p>
+    <!-- <p><b style="font-size: x-large;"><%= details.title %></b> : <%= details.description %></p>
     <p>
         <b>Price</b> : <%= details.price.toLocaleString("en-IN", {
                                             style: "currency",
@@ -11,13 +11,42 @@
     </p>
     <p><b>Location</b> : <%= details.location %></p>
     <p><b>Country</b> : <%= details.country %></p>
-    <img src="<%= details.image %>" alt="Image of Property">
+    <img src="<%= details.image %>" alt="Image of Property"> -->
+    <div class="row mt-3">
+        <div class="col-6 offset-3">
+            <div class="card">
+                <h2 class="card-title"><%= details.title %></h2>
+                <img src="<%= details.image %>" class="card-img-top show-img mt-2" alt="Listing Image">
+                <div class="card-body">
+                    <p class="card-text show-p mt-2 mb-2">
+                        <%= details.description %>
+                        <br>
+                    </p>
+                    <p class="card-text show-p mt-2 mb-2">
+                        <%= details.price.toLocaleString("en-IN", {style: "currency",currency: "INR",maximumFractionDigits: 0 }); %> / Night
+                    </p>
+                    <p class="card-text show-p mt-2 mb-2"><b>Location</b> : <%= details.location %></p>
+                    <p class="card-text show-p mt-2 mb-3"><b>Country</b> : <%= details.country %></p>
+                </div>
+                <div class="row mt-4">
+                    <div class="col-3">
+                        <form method="GET" action="/listings/<%= details._id %>/edit">
+                            <button class="btn" id="edit-button">Edit Details</button>
+                        </form>
+                    </div>
+                    <div class="col-5">
+                        <form method="POST" action="/listings/<%= details._id %>?_method=DELETE">
+                            <button class="btn" id="dlt-list-btn">Delete Listing</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <br><br>
-    <form method="GET" action="/listings/<%= details._id %>/edit">
-        <button>Edit Details</button>
-    </form>
-    <br>
-    <form method="POST" action="/listings/<%= details._id %>?_method=DELETE">
-        <button>Delete Listing</button>
-    </form>
+    
 </body>
+
+    
+                        

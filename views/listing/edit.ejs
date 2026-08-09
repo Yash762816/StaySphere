@@ -6,7 +6,7 @@
         <div class="col-8 offset-2">
             <h1>Edit Details of Your Property :</h1>
             <br><br>
-            <form method="POST" action="/listings<%= details._id %>?_method=PATCH">
+            <form method="POST" action="/listings/<%= details._id %>?_method=PATCH">
                 <div class="mb-3 inp">
                     <label for="title" class="form-label">Title</label>
                     <input name="listing[title]" value="<%= details.title %>" class="form-control" id="title">

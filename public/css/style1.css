@@ -65,7 +65,7 @@ footer{
     margin-bottom: 2rem;
 }
 
-.card img{
+.index-img{
     height: 18rem !important;
     border-radius: 1rem !important;
     width: 100% !important;
@@ -83,7 +83,7 @@ footer{
 .listing-link{
     text-decoration: none;
 }
-.card img:hover{
+.index-img:hover{
     background-color: white;
     opacity: 0.7;
 }
@@ -93,6 +93,7 @@ footer{
     background: linear-gradient(135deg, #2E5FA3 0%, #1E8E7E 100%);
     color: #FFFFFF;
     border: none;
+    font-weight: 500;   
 }
 
 #new-button:hover {
@@ -111,8 +112,31 @@ footer{
     background: linear-gradient(135deg, #2E5FA3 0%, #1E8E7E 100%);
     color: #FFFFFF;
     border: none;
+    font-weight: 500;
 }
 
 #edit-button:hover{
     background: linear-gradient(135deg, #244B82 0%, #166B5F 100%);
+}
+
+/* show page */
+#dlt-list-btn{
+    background-color: #DC2626;
+    color: #FFFFFA;
+    font-weight: 500;
+}
+#dlt-list-btn:hover{
+    background-color: red;
+    color: #FFFFFA;
+}
+
+.show-img{
+    height: 50vh !important;
+    width: 40rem !important;
+    border-radius: 1rem !important;
+}
+
+.show-p{
+    font-weight: 500;
+    font-size: large;
 }

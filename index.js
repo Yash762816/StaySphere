@@ -63,7 +63,7 @@ app.get("/listings/:id/edit", async (req,res) => {
 app.patch("/listings/:id", async (req,res) => {
     let {id} = req.params;
     let newdetails = req.body.listing;
-    await Listing.findBywIdAndUpdate(id,newdetails);
+    await Listing.findByIdAndUpdate(id,newdetails);
     res.redirect("/listings");
 });
 
