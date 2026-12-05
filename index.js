@@ -11,13 +11,13 @@ const ejsmate = require("ejs-mate");
 app.set("views", path.join(__dirname, "views")); // for ejs
 app.set("view engine", "ejs"); // for ejs
 app.use(express.static(path.join(__dirname, "public")));// static files serve karne k liye
-app.use(express.urlencoded({extended : true}));
-app.use(methodOverride("_method"));
-app.engine("ejs", ejsmate);
+app.use(express.urlencoded({extended : true})); // req.body ko parse karta hai  
+app.use(methodOverride("_method")); // for other method overrides
+app.engine("ejs", ejsmate); // to use ejs mate
 
 app.listen(8080, () => {
     console.log("Server is working");
-})
+});
 
 mongoose.connect(process.env.DB_URL)
     .then(() => {
