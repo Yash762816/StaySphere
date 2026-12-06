@@ -6,36 +6,40 @@
         <div class="col-8 offset-2">
             <h1>Enter Details of Your Property :</h1>
             <br><br>
-            <form method="POST" action="/listings">
+            <form method="POST" action="/listings" class="needs-validation" novalidate>
                 <div class="mb-3 inp">
                     <label for="title" class="form-label">Title</label>
-                    <input name="listing[title]" placeholder="Enter Title" class="form-control" id="title">
+                    <input name="listing[title]" placeholder="Enter Cachy Title" class="form-control" id="title" type="text" required>
+                    <div class="invalid-feedback">Title is required</div>
                 </div>
 
                 <div class="mb-3 inp">
                     <label for="description" class="form-label">Description</label>
-                    <textarea name="listing[description]" placeholder="Enter Description" class="form-control" id="description" rows="3"></textarea>
+                    <textarea name="listing[description]" placeholder="Enter Description" class="form-control" id="description" rows="3" type="text"></textarea>
                 </div>
 
                 <div class="mb-3 inp">
                     <label for="image" class="form-label">Image URL</label>
-                    <input name="listing[image]" placeholder="Enter Image URL" class="form-control" id="image">
+                    <input name="listing[image]" placeholder="https://example.com" class="form-control" id="image" type="url">
                 </div>
                 
                 <div class="mb-3 inp">
                     <label for="location" class="form-label">Location</label>
-                    <textarea name="listing[location]" placeholder="Enter Location" class="form-control" id="location" rows="2"></textarea>
+                    <textarea name="listing[location]" placeholder="Enter Location" class="form-control" id="location" rows="2" type="text" required></textarea>
+                    <div class="invalid-feedback">Location is required</div>
                 </div>
 
                 <div class="row">
                     <div class="mb-3 inp col-md-4">
                         <label for="price" class="form-label">Price</label>
-                        <input name="listing[price]" placeholder="Enter Price" class="form-control" id="price">
+                        <input name="listing[price]" placeholder="Enter Price" class="form-control" id="price" type="number" required>
+                        <div class="invalid-feedback">Price is required</div>
                     </div>
                     
                     <div class="mb-3 inp col-md-8">
                         <label for="country" class="form-label">Country</label>
-                        <input name="listing[country]" placeholder="Enter Country" class="form-control" id="country">
+                        <input name="listing[country]" placeholder="Enter Country" class="form-control" id="country" type="text" required>
+                        <div class="invalid-feedback">Country is required</div>
                     </div>
 
                 </div>

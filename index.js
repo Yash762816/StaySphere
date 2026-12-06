@@ -64,7 +64,7 @@ app.patch("/listings/:id", async (req,res) => {
     let {id} = req.params;
     let newdetails = req.body.listing;
     await Listing.findByIdAndUpdate(id,newdetails);
-    res.redirect("/listings");
+    res.redirect(`/listings/${id}`);
 });
 
 //destroy route
