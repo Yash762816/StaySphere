@@ -9,6 +9,7 @@ const Listing = require("./models/listing.js");
 const ejsmate = require("ejs-mate");
 const wrapAsync = require("./utils/wrapAsync.js");
 const ExpressError = require("./utils/ExpressError.js");
+const {listingschema_new, listingschema_update} = require("./listingschema.js");
 
 app.set("views", path.join(__dirname, "views")); // for ejs
 app.set("view engine", "ejs"); // for ejs
@@ -40,11 +41,21 @@ app.get("/listings/new", (req,res) => {
     res.render("listing/new.ejs");
 });
 
-//create route
-app.post("/listings", wrapAsync(async (req,res) => {
-    if(!req.body || !req.body.listing){
-        throw new ExpressError(400, "Send Valid Data to add Listing!");
+
+//middleware for validating schema of new route at server side
+const validateListing_new = (req, res, next) => {
+    let result = listingschema_new.validate(req.body);
+    // console.log(result.error);
+    if(result.error){
+        throw new ExpressError(400, result.error);
     }
+    else{
+        next();
+    }
+}
+
+//create route
+app.post("/listings", validateListing_new, wrapAsync(async (req,res) => {
     const newListing = new Listing(req.body.listing);
     await newListing.save();
     res.redirect("/listings");
@@ -64,11 +75,21 @@ app.get("/listings/:id/edit", wrapAsync(async (req,res) => {
     res.render("listing/edit.ejs",{details});
 }));
 
-//update route
-app.patch("/listings/:id", wrapAsync(async (req,res) => {
-    if(!req.body || !req.body.listing){
-        throw new ExpressError(400, "Send Valid Data to add Listing!");
+
+//middleware for validating schema of update route at server side
+const validateListing_update = (req, res, next) => {
+    let result = listingschema_update.validate(req.body);
+    // console.log(result.error);
+    if(result.error){
+        throw new ExpressError(400, result.error);
     }
+    else{
+        next();
+    }
+}
+
+//update route
+app.patch("/listings/:id", validateListing_update, wrapAsync(async (req,res) => {
     let {id} = req.params;
     let newdetails = req.body.listing;
     await Listing.findByIdAndUpdate(id,newdetails);
@@ -83,6 +104,8 @@ app.delete("/listings/:id", wrapAsync(async (req,res) => {
 }));
 
 
+
+//Recieves request for all routes if no above route will respond
 app.all("/{*splat}",(req, res, next) => {
     throw new ExpressError(404, "Page Not Found!"); // Ek acha sa pura ejs page render kara skte hai
 });
