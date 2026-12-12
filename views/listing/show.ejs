@@ -2,12 +2,12 @@
 
 <body>
     <div class="row mt-3">
-        <div class="col-6 offset-3">
-            <div class="card">
+        <div class="col-8 offset-2 mb-5">
+            <div class="card listing_card">
                 <h2 class="card-title"><%= details.title %></h2>
                 <img src="<%= details.image %>" class="card-img-top show-img mt-2" alt="Listing Image">
                 <div class="card-body">
-                    <p class="card-text show-p mt-2 mb-2">
+                    <p class="card-text mt-2 mb-2">
                         <%= details.description %>
                         <br>
                     </p>
@@ -17,7 +17,7 @@
                     <p class="card-text show-p mt-2 mb-2"><b>Location</b> : <%= details.location %></p>
                     <p class="card-text show-p mt-2 mb-3"><b>Country</b> : <%= details.country %></p>
                 </div>
-                <div class="row mt-4">
+                <div class="row mt-3">
                     <div class="col-3">
                         <form method="GET" action="/listings/<%= details._id %>/edit">
                             <button class="btn" id="edit-button">Edit Details</button>
@@ -30,10 +30,51 @@
                     </div>
                 </div>
             </div>
+            <div>
+                <hr>
+                <h4>Leave a Review &#x2764</h4>
+                <form method="POST" action="/listings/<%= details._id %>/reviews" class="needs-validation" novalidate>
+                    <div class="mt-4">
+                        <!-- No Need of Validation here, as range always take input -->
+                        <label for="rating" class="form-label">Rating</label>
+                        <input type="range" class="form-range" min="1" max="5" step="1" id="rating" name="review[rating]">
+                        <output for="rating" id="rangeValue" aria-hidden="true"></output> &#11088;
+                    </div>
+                    <div class="mb-3 mt-4">
+                        <label for="comment" class="form-label">Comment</label>
+                        <textarea 
+                            id="comment" 
+                            name="review[comment]" 
+                            placeholder="Share your experience... We'd love to hear your feedback!"
+                            rows="6"
+                            cols="87"
+                            minlength="4"
+                            maxlength="2000"
+                            class="form-control" required></textarea>
+                        <div class="invalid-feedback">Please Provide your Valuable Comment!</div>
+                    </div>
+                    <button class="btn btn-outline-dark">Submit</button>
+                </form>
+                <br>
+                <hr>
+                <h4>All Reviews :) </h4>
+                <br>
+                <div class="row">
+                    <% for(review of details.review_id) {%>
+                        <div class="card col-5 ms-2 me-5 mb-4">
+                            <div class="card-body">
+                                <h5 class="card-title">Rizwan</h5>
+                                <h6 class="card-subtitle mb-2 text-body-secondary"><%= review.rating %> &#11088;</h6>
+                                <hr>                             
+                                <p class="card-text"><%= review.comment %></p>
+                            </div>
+                            <form class="mb-2 mt-3" method="POST" action="/listings/<%= details._id %>/reviews/<%= review._id %>?_method=DELETE">
+                                <button class="btn btn-danger">Delete</button>
+                            </form>
+                        </div>
+                    <% } %>
+                </div>
+            </div>
         </div>
     </div>
-    <br><br>
-</body>
-
-    
-                        
+</body>                        

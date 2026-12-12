@@ -6,10 +6,11 @@ const path = require("path");
 const mongoose = require("mongoose");
 const methodOverride = require('method-override');
 const Listing = require("./models/listing.js");
+const Review = require("./models/review.js");
 const ejsmate = require("ejs-mate");
 const wrapAsync = require("./utils/wrapAsync.js");
 const ExpressError = require("./utils/ExpressError.js");
-const {listingschema_new, listingschema_update} = require("./listingschema.js");
+const {listingschema_new, listingschema_update, reviewschema} = require("./serverValidateSchema.js");
 
 app.set("views", path.join(__dirname, "views")); // for ejs
 app.set("view engine", "ejs"); // for ejs
@@ -64,7 +65,7 @@ app.post("/listings", validateListing_new, wrapAsync(async (req,res) => {
 //Show route
 app.get("/listings/:id", wrapAsync(async (req,res) => {
     let {id} = req.params;
-    let details = await Listing.findById(id);
+    let details = await Listing.findById(id).populate("review_id");
     res.render("listing/show.ejs", {details});
 }));
 
@@ -96,12 +97,54 @@ app.patch("/listings/:id", validateListing_update, wrapAsync(async (req,res) => 
     res.redirect(`/listings/${id}`);
 }));
 
+
+
+
 //destroy route
 app.delete("/listings/:id", wrapAsync(async (req,res) => {
     let {id} = req.params;
     await Listing.findByIdAndDelete(id);
     res.redirect("/listings");
 }));
+
+
+
+//Reviews
+
+const validateReview = (req, res, next) => {
+    let result = reviewschema.validate(req.body);
+    if(result.error){
+        throw new ExpressError(400, result.error);
+    }
+    else{
+        next();
+    }
+}
+
+
+//Create Route
+app.post("/listings/:id/reviews", validateReview, wrapAsync(async (req, res) => {
+    let {id} = req.params;
+    let newReview = new Review(req.body.review);
+    let listing_r_add =  await Listing.findById(id);
+    listing_r_add.review_id.push(newReview); 
+
+    await newReview.save();
+    await listing_r_add.save(); //imp, aise database me update hota hai
+
+    res.redirect(`/listings/${id}`);
+}));
+
+
+//Delete Route
+app.delete("/listings/:id/reviews/:reviewId", wrapAsync(async(req, res) => {
+    let {id, reviewId} = req.params;
+    await Listing.findByIdAndUpdate(id, {$pull : {review_id : reviewId}});
+    await Review.findByIdAndDelete(reviewId);
+    res.redirect(`/listings/${id}`);
+}));
+
+
 
 
 

@@ -60,7 +60,7 @@ footer{
 }
 
 /* cards */
-.card{
+.listing_card{
     border: none !important;
     margin-bottom: 2rem;
 }
@@ -78,6 +78,10 @@ footer{
 
 .card-text p{
     font-weight: 400 !important;
+}
+
+.card-text {
+    white-space: pre-line;
 }
 
 .listing-link{

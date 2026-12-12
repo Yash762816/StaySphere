@@ -1,4 +1,5 @@
 const mongoose = require("mongoose");
+const Review = require("./review.js");
 
 const listingSchema = new mongoose.Schema({
     title: {
@@ -24,6 +25,18 @@ const listingSchema = new mongoose.Schema({
     country: {
         type : String,
         required : true
+    },
+    review_id : [
+        {
+            type : mongoose.Schema.Types.ObjectId,
+            ref : "Review"
+        }
+    ]
+});
+
+listingSchema.post("findOneAndDelete", async(data) => {
+    if(data.review_id.length){
+        await Review.deleteMany({_id : {$in : data.review_id}});
     }
 });
 

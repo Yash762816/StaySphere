@@ -22,4 +22,11 @@ const listingschema_update = Joi.object({
     }).required()
 });
 
-module.exports = {listingschema_new, listingschema_update};
+const reviewschema = Joi.object({
+    review : Joi.object({
+        rating : Joi.number().min(1).max(5).required(),
+        comment : Joi.string().min(4).max(2000).required()
+    }).required()
+});
+
+module.exports = {listingschema_new, listingschema_update, reviewschema};
