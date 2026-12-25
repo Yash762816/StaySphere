@@ -33,6 +33,7 @@ const validateListing_new = (req, res, next) => {
 router.post("/", validateListing_new, wrapAsync(async (req,res) => {
     const newListing = new Listing(req.body.listing);
     await newListing.save();
+    req.flash("success", "New Listing Added Successfully!");
     res.redirect("/listings");
 }));
 
@@ -40,14 +41,26 @@ router.post("/", validateListing_new, wrapAsync(async (req,res) => {
 router.get("/:id", wrapAsync(async (req,res) => {
     let {id} = req.params;
     let details = await Listing.findById(id).populate("review_id");
-    res.render("listing/show.ejs", {details});
+    if(details){
+        res.render("listing/show.ejs", {details});
+    }
+    else {
+        req.flash("failure" , "Listing that You Requested Not Found :(");
+        res.redirect("/listings");
+    }
 }));
 
 //edit route
 router.get("/:id/edit", wrapAsync(async (req,res) => {
     let {id} = req.params;
     let details = await Listing.findById(id);
-    res.render("listing/edit.ejs",{details});
+    if(details){
+        res.render("listing/edit.ejs",{details});
+    }
+    else {
+        req.flash("failure" , "Listing that You Requested Not Found :(");
+        res.redirect("/listings");
+    }
 }));
 
 
@@ -68,6 +81,7 @@ router.patch("/:id", validateListing_update, wrapAsync(async (req,res) => {
     let {id} = req.params;
     let newdetails = req.body.listing;
     await Listing.findByIdAndUpdate(id,newdetails);
+    req.flash("success", "Listing Updated Successfully!");
     res.redirect(`/listings/${id}`);
 }));
 
@@ -75,6 +89,7 @@ router.patch("/:id", validateListing_update, wrapAsync(async (req,res) => {
 router.delete("/:id", wrapAsync(async (req,res) => {
     let {id} = req.params;
     await Listing.findByIdAndDelete(id);
+    req.flash("success", "Listing Deleted Successfully!");
     res.redirect("/listings");
 }));
 

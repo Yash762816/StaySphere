@@ -26,7 +26,7 @@ router.post("/", validateReview, wrapAsync(async (req, res) => {
 
     await newReview.save();
     await listing_r_add.save(); //imp, aise database me update hota hai
-
+    req.flash("success", "New Review Added Successfully!");
     res.redirect(`/listings/${id}`);
 }));
 
@@ -36,6 +36,7 @@ router.delete("/:reviewId", wrapAsync(async(req, res) => {
     let {id, reviewId} = req.params;
     await Listing.findByIdAndUpdate(id, {$pull : {review_id : reviewId}});
     await Review.findByIdAndDelete(reviewId);
+    req.flash("success", "Review Deleted Successfully!");
     res.redirect(`/listings/${id}`);
 }));
 
