@@ -9,10 +9,14 @@ const ejsmate = require("ejs-mate");
 const ExpressError = require("./utils/ExpressError.js");
 const session = require("express-session");
 const flash = require("connect-flash");
+const passport = require("passport");
+const LocalStrategy = require("passport-local");
+const User = require("./models/user.js");
 
 //routes
-const listings = require("./routes/listings.js");
-const reviews = require("./routes/reviews.js");
+const listingRoute = require("./routes/listing.js");
+const reviewRoute = require("./routes/review.js");
+const userRoute = require("./routes/user.js");
 
 const sessionOptions = {
     secret : process.env.sessionOptions_Secret,
@@ -30,8 +34,15 @@ app.use(express.static(path.join(__dirname, "public")));// static files serve ka
 app.use(express.urlencoded({extended : true})); // req.body ko parse karta hai  
 app.use(methodOverride("_method")); // for other method overrides
 app.engine("ejs", ejsmate); // to use ejs mate
-app.use(session(sessionOptions));
-app.use(flash());
+app.use(session(sessionOptions)); // to use session
+app.use(flash()); // to use flash
+
+//passports
+app.use(passport.initialize());
+app.use(passport.session());
+passport.use(new LocalStrategy(User.authenticate()));
+passport.serializeUser(User.serializeUser());
+passport.deserializeUser(User.deserializeUser());
 
 app.listen(8080, () => {
     console.log("Server is working");
@@ -52,11 +63,23 @@ app.use((req , res , next) => {
     next();
 });
 
-//listing routes
-app.use("/listings", listings);
+app.get("/demouser", async (req, res) => {
+    let fakeUser = new User({
+        email : "fakeuser022@gmail.com",
+        username : "#fakeuser"
+    });
+    let result = await User.register(fakeUser , "fakekapasscode143");
+    res.send(result);
+});
 
-//Reviews
-app.use("/listings/:id/reviews",reviews);
+//Listing routes
+app.use("/listings", listingRoute);
+
+//Review routes
+app.use("/listings/:id/reviews",reviewRoute);
+
+//User routes
+app.use("/", userRoute);
 
 
 //Recieves request for all routes if no above route will respond
