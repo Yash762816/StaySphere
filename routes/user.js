@@ -3,8 +3,9 @@ const router = express.Router();
 const User = require("../models/user.js");
 const wrapAsync = require("../utils/wrapAsync.js");
 const ExpressError = require("../utils/ExpressError.js");
+const passport = require("passport");
 
-
+//signup
 router.get("/signup", (req , res) => {
     res.render("user/signup.ejs");
 });
@@ -26,6 +27,21 @@ router.post("/signup", async(req , res) => {
         req.flash("failure" , message);
         res.redirect("/signup");
     }
+});
+ 
+
+//login
+router.get("/login", (req , res) => {
+    res.render("user/login.ejs");
+});
+
+const userAuth = passport.authenticate("local", {
+    failureRedirect: "/login", 
+    failureFlash : {type : "failure"}
+});
+router.post("/login", userAuth, (req , res) => {
+    req.flash("success", "Welcome Back! You are logged in...");
+    res.redirect("/listings");
 });
 
 module.exports = router;

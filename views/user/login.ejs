@@ -1,0 +1,30 @@
+<% layout("/layouts/boilerplate1.ejs") %>
+
+<body>
+    <br>
+    <div class="row">
+        <div class="col-6 offset-3">
+            <h2>Login for StaySphere</h2>
+            <br>
+            <form method="POST" action="/login" class="needs-validation" novalidate>
+                <div class="mb-3 inp">
+                    <label for="username" class="form-label">Username or Email</label>
+                    <input name="username" placeholder="Username or Email" class="form-control" id="username" type="text" required>
+                    <div class="invalid-feedback">Field is required</div>
+                </div>
+
+                <div class="mb-3 inp">
+                    <label for="password" class="form-label">Password</label>
+                    <input name="password" placeholder="Password" class="form-control" id="password" type="password" required>
+                    <div class="invalid-feedback">Password is required</div>
+                </div>
+
+                <br>
+                <div class="d-grid gap-2">
+                    <button class="btn btn-success">Login</button>
+                </div>
+                <br><br><br><br>
+            </form>
+        </div>  
+    </div>
+</body>
