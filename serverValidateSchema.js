@@ -29,4 +29,10 @@ const reviewschema = Joi.object({
     }).required()
 });
 
-module.exports = {listingschema_new, listingschema_update, reviewschema};
+const signupschema = Joi.object({
+    username : Joi.string().required(),
+    email : Joi.string().email().required(),
+    password : Joi.string().required()
+});
+
+module.exports = {listingschema_new, listingschema_update, reviewschema, signupschema};

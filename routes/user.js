@@ -4,13 +4,22 @@ const User = require("../models/user.js");
 const wrapAsync = require("../utils/wrapAsync.js");
 const ExpressError = require("../utils/ExpressError.js");
 const passport = require("passport");
+const {signupschema} = require("../serverValidateSchema.js");
 
 //signup
 router.get("/signup", (req , res) => {
     res.render("user/signup.ejs");
 });
 
-router.post("/signup", async(req , res) => {
+
+//middleware for validating schema of signup at server side
+const validateSignup = (req, res, next) => {
+    let result = signupschema.validate(req.body);
+    if(result.error) throw new ExpressError(400, result.error);
+    else next();
+}
+
+router.post("/signup", validateSignup, async(req , res) => {
     try{
         let {email , username , password} = req.body;
         let newUser = new User({email , username});

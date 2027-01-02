@@ -20,13 +20,8 @@ router.get("/new", (req,res) => {
 //middleware for validating schema of new route at server side
 const validateListing_new = (req, res, next) => {
     let result = listingschema_new.validate(req.body);
-    // console.log(result.error);
-    if(result.error){
-        throw new ExpressError(400, result.error);
-    }
-    else{
-        next();
-    }
+    if(result.error) throw new ExpressError(400, result.error);
+    else next();
 }
 
 //create route
@@ -67,13 +62,8 @@ router.get("/:id/edit", wrapAsync(async (req,res) => {
 //middleware for validating schema of update route at server side
 const validateListing_update = (req, res, next) => {
     let result = listingschema_update.validate(req.body);
-    // console.log(result.error);
-    if(result.error){
-        throw new ExpressError(400, result.error);
-    }
-    else{
-        next();
-    }
+    if(result.error) throw new ExpressError(400, result.error);
+    else next();
 }
 
 //update route
