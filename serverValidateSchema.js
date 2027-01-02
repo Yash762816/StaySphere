@@ -35,4 +35,15 @@ const signupschema = Joi.object({
     password : Joi.string().required()
 });
 
-module.exports = {listingschema_new, listingschema_update, reviewschema, signupschema};
+const loginschema = Joi.object({
+    username : Joi.string().required(),
+    password : Joi.string().required()
+});
+
+module.exports = {
+    listingschema_new, 
+    listingschema_update, 
+    reviewschema, 
+    signupschema, 
+    loginschema
+};

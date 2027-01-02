@@ -4,7 +4,7 @@ const User = require("../models/user.js");
 const wrapAsync = require("../utils/wrapAsync.js");
 const ExpressError = require("../utils/ExpressError.js");
 const passport = require("passport");
-const {signupschema} = require("../serverValidateSchema.js");
+const {signupschema, loginschema} = require("../serverValidateSchema.js");
 
 //signup
 router.get("/signup", (req , res) => {
@@ -44,11 +44,19 @@ router.get("/login", (req , res) => {
     res.render("user/login.ejs");
 });
 
+//middleware for validating schema of login at server side
+const validateLogin = (req, res, next) => {
+    let result = loginschema.validate(req.body);
+    if(result.error) throw new ExpressError(400, result.error);
+    else next();
+}
+
 const userAuth = passport.authenticate("local", {
     failureRedirect: "/login", 
     failureFlash : {type : "failure"}
 });
-router.post("/login", userAuth, (req , res) => {
+
+router.post("/login", validateLogin, userAuth, (req , res) => {
     req.flash("success", "Welcome Back! You are logged in...");
     res.redirect("/listings");
 });
